@@ -131,9 +131,9 @@
       <button class="btn btn-small" id="addMemberBtn">Añadir</button>
     </div>
     <div style="font-size:.72rem;color:var(--text-dim);margin-top:8px;">
-      También puedes pegar varios IDs de golpe, separados por comas o uno por línea:
+      También puedes pegar varios de golpe, uno por línea: solo el ID, o Nombre + ID juntos (funciona pegando dos columnas de Excel):
     </div>
-    <textarea id="bulkGids" rows="2" placeholder="123456789, 987654321" style="width:100%;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text);font-size:.85rem;font-family:inherit;box-sizing:border-box;resize:vertical;margin-top:6px;"></textarea>
+    <textarea id="bulkGids" rows="3" placeholder="123456789&#10;NombreJugador  987654321" style="width:100%;background:var(--bg-deep);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text);font-size:.85rem;font-family:inherit;box-sizing:border-box;resize:vertical;margin-top:6px;"></textarea>
     <button class="btn btn-ghost btn-small" id="bulkAddBtn" style="width:100%;margin-top:8px;">Añadir lista</button>
     <div class="errmsg" id="manageErr"></div>
     <div class="okmsg" id="manageOk"></div>
@@ -183,12 +183,36 @@ const WORKER_URL = 'https://divine-bread-b48d.hestelae.workers.dev';
 let myRole='', memberCount=0;
 const MEMBER_LIMIT=110;
 
-function parseGids(text){
+// Acepta: solo IDs ("123, 456" o uno por línea), o Nombre+ID juntos —
+// pegado desde dos columnas de Excel (tabulador), "Nombre, ID" o "Nombre ID".
+function parsePairs(text){
   const out=[]; const seen=new Set();
-  text.split(/[\n,]+/).forEach(part=>{
-    const t=part.trim();
-    if(!/^\d{4,15}$/.test(t)||seen.has(t))return;
-    seen.add(t); out.push(t);
+  text.split(/\n+/).forEach(line=>{
+    line=line.trim();
+    if(!line) return;
+    let parts;
+    if(line.includes('\t')) parts=line.split('\t');
+    else if(line.includes(',')) parts=line.split(',');
+    else parts=[line];
+    parts=parts.map(p=>p.trim()).filter(Boolean);
+
+    let gid=null, name='';
+    const idPart=parts.find(p=>/^\d{4,15}$/.test(p));
+    if(idPart){
+      gid=idPart;
+      name=parts.filter(p=>p!==idPart).join(' ').trim();
+    } else {
+      // una sola línea tipo "NombreDelJugador 123456789"
+      const tokens=line.split(/\s+/);
+      const last=tokens[tokens.length-1];
+      if(/^\d{4,15}$/.test(last)){
+        gid=last;
+        name=tokens.slice(0,-1).join(' ').trim();
+      }
+    }
+    if(!gid||seen.has(gid))return;
+    seen.add(gid);
+    out.push({gid,name});
   });
   return out;
 }
@@ -275,7 +299,17 @@ async function addMembers(pairs){
     errEl.textContent=`No caben: la lista admite ${MEMBER_LIMIT} y ya hay ${memberCount}.`;
     return;
   }
-  const rows=pairs.map(p=>({alliance_id:allianceId, governor_id:p.gid, name:p.name||''}));
+  // Si alguien pega solo IDs (sin nombre) para un jugador que ya tenía nombre
+  // guardado, no lo borramos — se rellena con el que ya había.
+  const gids=pairs.map(p=>p.gid);
+  const{data:existing}=await sb.from('alliance_giftcode_members')
+    .select('governor_id,name').eq('alliance_id',allianceId).in('governor_id',gids);
+  const existingMap=new Map((existing||[]).map(e=>[e.governor_id,e.name||'']));
+
+  const rows=pairs.map(p=>({
+    alliance_id:allianceId, governor_id:p.gid,
+    name:(p.name&&p.name.trim())?p.name.trim():(existingMap.get(p.gid)||''),
+  }));
   const{error}=await sb.from('alliance_giftcode_members').upsert(rows,{onConflict:'alliance_id,governor_id'});
   if(error){errEl.textContent='Error: '+error.message;return;}
   okEl.textContent=`${pairs.length} añadido(s).`;
@@ -292,8 +326,8 @@ document.getElementById('addMemberBtn').addEventListener('click',()=>{
 });
 
 document.getElementById('bulkAddBtn').addEventListener('click',()=>{
-  const gids=parseGids(document.getElementById('bulkGids').value);
-  addMembers(gids.map(g=>({gid:g,name:''})));
+  const pairs=parsePairs(document.getElementById('bulkGids').value);
+  addMembers(pairs);
   document.getElementById('bulkGids').value='';
 });
 
