@@ -295,16 +295,21 @@ async function addMembers(pairs){
   const errEl=document.getElementById('manageErr'); errEl.textContent='';
   const okEl=document.getElementById('manageOk'); okEl.textContent='';
   if(pairs.length===0){errEl.textContent='No hay IDs válidos que añadir.';return;}
-  if(memberCount+pairs.length>MEMBER_LIMIT){
-    errEl.textContent=`No caben: la lista admite ${MEMBER_LIMIT} y ya hay ${memberCount}.`;
-    return;
-  }
+
   // Si alguien pega solo IDs (sin nombre) para un jugador que ya tenía nombre
-  // guardado, no lo borramos — se rellena con el que ya había.
+  // guardado, no lo borramos — se rellena con el que ya había. Y de paso,
+  // saber cuáles ya existían nos deja contar solo los realmente nuevos
+  // contra el tope de la lista (los que ya están solo se actualizan).
   const gids=pairs.map(p=>p.gid);
   const{data:existing}=await sb.from('alliance_giftcode_members')
     .select('governor_id,name').eq('alliance_id',allianceId).in('governor_id',gids);
   const existingMap=new Map((existing||[]).map(e=>[e.governor_id,e.name||'']));
+
+  const newCount=pairs.filter(p=>!existingMap.has(p.gid)).length;
+  if(memberCount+newCount>MEMBER_LIMIT){
+    errEl.textContent=`No caben: la lista admite ${MEMBER_LIMIT}, ya hay ${memberCount} y esto añadiría ${newCount} nuevos.`;
+    return;
+  }
 
   const rows=pairs.map(p=>({
     alliance_id:allianceId, governor_id:p.gid,
