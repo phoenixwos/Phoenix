@@ -500,7 +500,14 @@ el('adminLoadBtn').onclick=async()=>{
   r.players.forEach(p=>{
     const row=document.createElement('div');
     row.className='id-row';
-    row.innerHTML=`<div class="id-info"><div class="id-name">${p.label||'(no nickname)'}</div><div class="id-gid">ID ${p.governor_id} · region ${p.region||'—'} · ${p.active?'active':'inactive'} · since ${new Date(p.created_at).toLocaleDateString()}</div></div>`;
+    row.innerHTML=`<div class="id-info"><div class="id-name">${p.label||'(no nickname)'}</div><div class="id-gid">ID ${p.governor_id} · region ${p.region||'—'} · ${p.active?'active':'inactive'} · since ${new Date(p.created_at).toLocaleDateString()}</div></div>
+      <button class="id-remove admin-remove">Quitar</button>`;
+    row.querySelector('.admin-remove').onclick=async()=>{
+      if(!confirm(`¿Quitar a ${p.label||p.governor_id} (ID ${p.governor_id}) del canje unipersonal?`))return;
+      const rr=await callApi('admin_remove',{admin_key,governor_id:p.governor_id});
+      if(!rr.ok){errEl.textContent=rr.error||'Error al quitar.';return;}
+      row.remove();
+    };
     pDiv.appendChild(row);
   });
   const lDiv=el('adminLog'); lDiv.innerHTML='';
