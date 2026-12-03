@@ -135,39 +135,44 @@ body{
   padding:0 6px;
 }
 
-/* BUNNY MEME CARD */
-.meme-card{
+/* ILLUSTRATED RECRUITMENT BANNER (Replaces ASCII) */
+.promo-card{
   margin:18px 0 24px;
-  padding:18px 16px;
-  background:linear-gradient(145deg, rgba(255,122,46,0.12), rgba(15,28,46,0.75));
-  border:1px solid rgba(255,122,46,0.28);
-  border-radius:18px;
+  padding:20px 18px;
+  background:linear-gradient(145deg, rgba(255,122,46,0.15), rgba(15,28,46,0.85));
+  border:1px solid rgba(255,122,46,0.32);
+  border-radius:20px;
   text-align:center;
-  box-shadow:0 10px 28px rgba(0,0,0,0.25);
+  box-shadow:0 12px 30px rgba(0,0,0,0.3);
   position:relative;
   overflow:hidden;
 }
-.meme-card::before{
+.promo-card::before{
   content:"";
   position:absolute;
   top:0;left:0;right:0;height:2px;
   background:linear-gradient(90deg,transparent,#ff8a3d,transparent);
 }
-.meme-ascii{
-  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:.75rem;
-  line-height:1.38;
-  color:#f8fafc;
-  white-space:pre;
-  display:inline-block;
-  text-align:left;
-  margin-bottom:10px;
+.promo-art{
+  width:100%;
+  max-width:300px;
+  margin:0 auto 10px;
+  display:block;
 }
-.meme-punch{
+.promo-title{
+  font-family:'Baloo 2';
+  font-weight:800;
+  font-size:1.25rem;
+  color:#fff;
+  letter-spacing:.01em;
+  margin-bottom:4px;
+}
+.promo-title span{color:#ff9248;}
+.promo-punch{
   font-family:'Fredoka';
-  font-weight:600;
-  font-size:.92rem;
-  color:#ffb07a;
+  font-weight:500;
+  font-size:.86rem;
+  color:rgba(255,255,255,0.75);
 }
 
 /* HIGHLIGHTS PILLS */
@@ -207,13 +212,13 @@ body{
 .section-tag{
   font-family:'Fredoka';
   font-size:.66rem;
-  color:rgba(255,255,255,0.45);
-  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.5);
+  background:rgba(255,255,255,0.07);
   padding:3px 9px;
   border-radius:8px;
 }
 
-/* RANKING / NAP5 */
+/* RANKING / TOP 8 */
 .rank-list{display:flex;flex-direction:column;gap:9px;margin-bottom:30px;}
 .rk{
   display:flex;
@@ -222,7 +227,7 @@ body{
   background:rgba(255,255,255,0.045);
   border:1px solid rgba(255,255,255,0.08);
   border-radius:14px;
-  padding:12px 14px;
+  padding:11px 14px;
   transition:transform .15s;
 }
 .rk.top1{
@@ -232,6 +237,10 @@ body{
 }
 .rk.top2{border-color:rgba(148,163,184,0.3);}
 .rk.top3{border-color:rgba(217,119,6,0.3);}
+.rk.nap-cut{
+  margin-top:4px;
+  border-top:1px dashed rgba(255,122,46,0.28);
+}
 
 .rk-num{
   width:28px;
@@ -456,36 +465,75 @@ footer{text-align:center;font-family:'Fredoka';font-size:.7rem;color:rgba(255,25
   <div class="hero">
     <div class="state-badge"><span class="pulse-dot"></span> <span data-i18n="hero.badge">State Transfer Recruitment</span></div>
     <h1>STATE <em>4501</em></h1>
-    <div class="sub" data-i18n="hero.sub">Organized, drama-free, and SvS-focused. Looking for active players and groups to grow with us.</div>
+    <div class="sub" data-i18n="hero.sub">Competitive, lively, and SvS-focused. Looking for active players and alliances to bring the heat and grow with us.</div>
   </div>
 
-  <!-- BUNNY MEME CALLOUT -->
-  <div class="meme-card">
-    <div class="meme-ascii">Where to transfer???
-ʷʰᵉʳᵉ    👀      ʷʰᵉʳᵉ     👀
-       ʷʰᵉʳᵉ     👀     ʷʰᵉʳᵉ
-{\__/}
-( • - •)
-/&gt;☕\.  oh yeah, duh, 4501!!!</div>
-    <div class="meme-punch" data-i18n="meme.sub">Join our State Discord before transfer opens to find your home.</div>
+  <!-- ILLUSTRATED VECTOR BANNER -->
+  <div class="promo-card">
+    <svg class="promo-art" viewBox="0 0 320 135" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="State 4501 Transfer Beacon">
+      <defs>
+        <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff8a3d" stop-opacity="0.45"/>
+          <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#0f1e2e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffb057"/>
+          <stop offset="50%" stop-color="#ff7a2e"/>
+          <stop offset="100%" stop-color="#c2410c"/>
+        </linearGradient>
+        <linearGradient id="iceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <!-- Glow aura -->
+      <circle cx="160" cy="68" r="65" fill="url(#beaconGlow)"/>
+      <!-- Orbit rings -->
+      <ellipse cx="160" cy="72" rx="115" ry="26" stroke="#ff9248" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <ellipse cx="160" cy="72" rx="82" ry="18" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2"/>
+      <!-- Ice crystals left & right -->
+      <polygon points="56,88 66,54 76,88" fill="url(#iceGrad)" opacity="0.75"/>
+      <polygon points="44,92 51,68 58,92" fill="#bae6fd" opacity="0.5"/>
+      <polygon points="244,88 254,54 264,88" fill="url(#iceGrad)" opacity="0.75"/>
+      <polygon points="262,92 269,68 276,92" fill="#bae6fd" opacity="0.5"/>
+      <!-- Central Emblem Shield -->
+      <path d="M160 18 L198 34 V68 C198 94 160 114 160 114 C160 114 122 94 122 68 V34 L160 18 Z" fill="#132640" stroke="url(#shieldGrad)" stroke-width="3.5"/>
+      <!-- Inner Crown -->
+      <path d="M144 54 L149 42 L160 50 L171 42 L176 54 H144 Z" fill="#fbbf24"/>
+      <circle cx="149" cy="40" r="2.2" fill="#fef08a"/>
+      <circle cx="160" cy="37" r="2.5" fill="#fef08a"/>
+      <circle cx="171" cy="40" r="2.2" fill="#fef08a"/>
+      <!-- State Number -->
+      <text x="160" y="79" text-anchor="middle" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="900" font-size="22" letter-spacing="1">4501</text>
+      <!-- Crossed Swords Accent -->
+      <line x1="146" y1="88" x2="174" y2="88" stroke="#ff9248" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Floating Sparks -->
+      <circle cx="110" cy="34" r="2.5" fill="#ffb057"/>
+      <circle cx="212" cy="32" r="2" fill="#7dd3fc"/>
+      <circle cx="222" cy="96" r="2.5" fill="#ff7a2e"/>
+      <circle cx="98" cy="94" r="2" fill="#38bdf8"/>
+    </svg>
+    <div class="promo-title" data-i18n="meme.title">Looking for your next home? <span>Choose 4501!</span></div>
+    <div class="promo-punch" data-i18n="meme.sub">Join our State Discord before transfer opens to find your alliance.</div>
   </div>
 
   <!-- HIGHLIGHTS -->
   <div class="pills-row">
     <div class="pill-item">🤝 <span data-i18n="pill.1">Active NAP5</span></div>
     <div class="pill-item">⚔️ <span data-i18n="pill.2">SvS Castle Rotation</span></div>
-    <div class="pill-item">🛡️ <span data-i18n="pill.3">Zero Drama & Fair Rules</span></div>
+    <div class="pill-item">🔥 <span data-i18n="pill.3">Spicy & Fun · Fair Rules</span></div>
   </div>
 
-  <!-- TOP ALLIANCES (NAP5) -->
+  <!-- TOP ALLIANCES (TOP 8) -->
   <div class="section-head">
-    <div class="section-label" data-i18n="nap.label">👑 NAP5 Power Ranking</div>
-    <div class="section-tag">TOP 5</div>
+    <div class="section-label" data-i18n="nap.label">👑 State Power Ranking</div>
+    <div class="section-tag">TOP 8</div>
   </div>
   <div class="rank-list">
     <div class="rk top1">
       <div class="rk-num">1</div>
-      <div class="rk-info"><b>[PXR] PhoenixRising</b><span data-i18n="nap.acad">Academy: [SNO] PXRACADEMY</span></div>
+      <div class="rk-info"><b>[PXR] PhoenixRising</b><span data-i18n="nap.acad">NAP5 · Academy: [SNO] PXRACADEMY</span></div>
       <div class="rk-pwr">9.60B</div>
     </div>
     <div class="rk top2">
@@ -508,6 +556,21 @@ footer{text-align:center;font-family:'Fredoka';font-size:.7rem;color:rgba(255,25
       <div class="rk-info"><b>[VIP] LEGION</b><span data-i18n="nap.member">NAP5 Alliance</span></div>
       <div class="rk-pwr">5.23B</div>
     </div>
+    <div class="rk nap-cut">
+      <div class="rk-num">6</div>
+      <div class="rk-info"><b>[BOO] HauntedHouse</b><span data-i18n="nap.top8">State Top 8 Alliance</span></div>
+      <div class="rk-pwr">5.01B</div>
+    </div>
+    <div class="rk">
+      <div class="rk-num">7</div>
+      <div class="rk-info"><b>[LGX] Legendary</b><span data-i18n="nap.top8">State Top 8 Alliance</span></div>
+      <div class="rk-pwr">3.99B</div>
+    </div>
+    <div class="rk">
+      <div class="rk-num">8</div>
+      <div class="rk-info"><b>[ARL] ArcticLegion</b><span data-i18n="nap.top8">State Top 8 Alliance</span></div>
+      <div class="rk-pwr">3.94B</div>
+    </div>
   </div>
 
   <!-- STATE-WIDE RULES -->
@@ -519,7 +582,7 @@ footer{text-align:center;font-family:'Fredoka';font-size:.7rem;color:rgba(255,25
     <div class="rule"><div class="ric">🛡️</div><div><b data-i18n="sr.1t">NO Unprovoked City Attacks</b><span data-i18n="sr.1d">Keep city attacks for agreed PvP events (Brothers in Arms / Kill Event). No zeroing or repeated targeting.</span></div></div>
     <div class="rule"><div class="ric">⛏️</div><div><b data-i18n="sr.2t">NO Tile Hits</b><span data-i18n="sr.2d">Never attack occupied gathering tiles or encampments, except during KE.</span></div></div>
     <div class="rule"><div class="ric">🚩</div><div><b data-i18n="sr.3t">NO Random Banner Burns</b><span data-i18n="sr.3d">Message alliance leadership first to negotiate territory borders.</span></div></div>
-    <div class="rule"><div class="ric">💬</div><div><b data-i18n="sr.4t">Respect in World Chat</b><span data-i18n="sr.4d">No toxicity, harassment, or drama.</span></div></div>
+    <div class="rule"><div class="ric">💬</div><div><b data-i18n="sr.4t">Banter Welcome, Keep It Respectful</b><span data-i18n="sr.4d">A little spice keeps World Chat alive — just no personal harassment or crossing the line.</span></div></div>
     <div class="rule"><div class="ric">⚖️</div><div><b data-i18n="sr.5t">Dispute Resolution</b><span data-i18n="sr.5d">Violations are reviewed by R5s/Council with fair, proportionate consequences.</span></div></div>
   </div>
 
@@ -570,15 +633,16 @@ footer{text-align:center;font-family:'Fredoka';font-size:.7rem;color:rgba(255,25
 const I18N={
   en:{name:"English",t:{
     "hero.badge":"State Transfer Recruitment",
-    "hero.sub":"Organized, drama-free, and SvS-focused. Looking for active players and groups to grow with us.",
-    "meme.sub":"Join our State Discord before transfer opens to find your home.",
-    "pill.1":"Active NAP5","pill.2":"SvS Castle Rotation","pill.3":"Zero Drama & Fair Rules",
-    "nap.label":"👑 NAP5 Power Ranking","nap.acad":"Academy: [SNO] PXRACADEMY","nap.member":"NAP5 Alliance",
+    "hero.sub":"Competitive, lively, and SvS-focused. Looking for active players and alliances to bring the heat and grow with us.",
+    "meme.title":"Looking for your next home? Choose 4501!",
+    "meme.sub":"Join our State Discord before transfer opens to find your alliance.",
+    "pill.1":"Active NAP5","pill.2":"SvS Castle Rotation","pill.3":"Spicy & Fun · Fair Rules",
+    "nap.label":"👑 State Power Ranking","nap.acad":"NAP5 · Academy: [SNO] PXRACADEMY","nap.member":"NAP5 Alliance","nap.top8":"State Top 8 Alliance",
     "sr.label":"🌍 State-Wide Rules",
     "sr.1t":"NO Unprovoked City Attacks","sr.1d":"Keep city attacks for agreed PvP events (Brothers in Arms / Kill Event). No zeroing or repeated targeting.",
     "sr.2t":"NO Tile Hits","sr.2d":"Never attack occupied gathering tiles or encampments, except during KE.",
     "sr.3t":"NO Random Banner Burns","sr.3d":"Message alliance leadership first to negotiate territory borders.",
-    "sr.4t":"Respect in World Chat","sr.4d":"No toxicity, harassment, or drama.",
+    "sr.4t":"Banter Welcome, Keep It Respectful","sr.4d":"A little spice keeps World Chat alive — just no personal harassment or crossing the line.",
     "sr.5t":"Dispute Resolution","sr.5d":"Violations are reviewed by R5s/Council with fair, proportionate consequences.",
     "nr.label":"👑 NAP5 Privileges & Rules",
     "nr.1t":"Strict Non-Aggression","nr.1d":"Zero attacks between NAP5 alliances and their official academies.",
@@ -599,15 +663,16 @@ const I18N={
   }},
   es:{name:"Español",t:{
     "hero.badge":"Reclutamiento · Transferencia de Estado",
-    "hero.sub":"Organizados, sin drama y enfocados en SvS. Buscamos jugadores activos y grupos para crecer juntos.",
+    "hero.sub":"Competitivos, con vidilla y enfocados en SvS. Buscamos jugadores activos y grupos que quieran dar guerra y crecer con nosotros.",
+    "meme.title":"¿Buscando nuevo hogar? ¡Elige 4501!",
     "meme.sub":"Entra al Discord del Estado antes de que abra la transferencia para encontrar tu alianza.",
-    "pill.1":"NAP5 Activo","pill.2":"Rotación de Castillo SvS","pill.3":"Cero Drama y Reglas Justas",
-    "nap.label":"👑 Ranking de Poder NAP5","nap.acad":"Academia: [SNO] PXRACADEMY","nap.member":"Alianza NAP5",
+    "pill.1":"NAP5 Activo","pill.2":"Rotación de Castillo SvS","pill.3":"Con Vidilla y Reglas Justas",
+    "nap.label":"👑 Ranking de Poder del Estado","nap.acad":"NAP5 · Academia: [SNO] PXRACADEMY","nap.member":"Alianza NAP5","nap.top8":"Alianza Top 8 del Estado",
     "sr.label":"🌍 Reglas de Todo el Estado",
     "sr.1t":"NO Ataques a Ciudades sin Provocación","sr.1d":"Reserva los ataques a ciudades para eventos PvP acordados (Hermanos en Armas / KE). Prohibido dejar a cero o acosar.",
     "sr.2t":"NO Golpes a Minas / Recursos","sr.2d":"Nunca ataques nodos de recolección ocupados ni campamentos, excepto durante KE.",
     "sr.3t":"NO Quemar Estandartes al Azar","sr.3d":"Habla primero con los líderes de la alianza para negociar fronteras de territorio.",
-    "sr.4t":"Respeto en el Chat Mundial","sr.4d":"Prohibida la toxicidad, el acoso o el drama.",
+    "sr.4t":"Salseo Sano, Siempre con Respeto","sr.4d":"Un poco de pique y drama le da vidilla al Chat Mundial — solo evita el acoso personal o pasarte de la raya.",
     "sr.5t":"Resolución de Conflictos","sr.5d":"Las infracciones las revisan los R5 / Consejo con consecuencias justas y proporcionadas.",
     "nr.label":"👑 Privilegios y Reglas NAP5",
     "nr.1t":"No Agresión Estricta","nr.1d":"Cero ataques entre alianzas NAP5 y sus academias oficiales.",
@@ -628,15 +693,16 @@ const I18N={
   }},
   ko:{name:"한국어",t:{
     "hero.badge":"서버 이전 모집 중",
-    "hero.sub":"체계적이고 분쟁 없는 SvS 중심 서버. 함께 성장할 활동적인 유저와 그룹을 찾습니다.",
-    "meme.sub":"이전이 열리기 전에 서버 디스코드에 참여해 보금자리를 찾으세요.",
-    "pill.1":"활발한 NAP5","pill.2":"SvS 왕성 로테이션","pill.3":"분쟁 없는 공정한 규칙",
-    "nap.label":"👑 NAP5 전투력 순위","nap.acad":"아카데미: [SNO] PXRACADEMY","nap.member":"NAP5 연맹",
+    "hero.sub":"활기차고 경쟁력 있는 SvS 중심 서버. 함께 열기를 더하고 성장할 활동적인 유저와 그룹을 찾습니다.",
+    "meme.title":"새로운 보금자리를 찾으시나요? 정답은 4501!",
+    "meme.sub":"이전이 열리기 전에 서버 디스코드에 참여해 연맹을 찾아보세요.",
+    "pill.1":"활발한 NAP5","pill.2":"SvS 왕성 로테이션","pill.3":"재미와 공정한 규칙",
+    "nap.label":"👑 서버 전투력 순위","nap.acad":"NAP5 · 아카데미: [SNO] PXRACADEMY","nap.member":"NAP5 연맹","nap.top8":"서버 TOP 8 연맹",
     "sr.label":"🌍 서버 전체 규칙",
     "sr.1t":"무단 도시 공격 금지","sr.1d":"도시 공격은 합의된 PvP 이벤트(전우애 / 킬 이벤트)에만 허용됩니다. 제로잉 및 반복 공격 금지.",
     "sr.2t":"채집지 공격 금지","sr.2d":"킬 이벤트(KE) 기간을 제외하고 점유된 채집지나 야영지를 공격하지 마세요.",
     "sr.3t":"무단 깃발 소각 금지","sr.3d":"영토 경계 협상을 위해 먼저 연맹 운영진에게 연락하세요.",
-    "sr.4t":"월드 채팅 매너 준수","sr.4d":"비방, 괴롭힘, 분쟁 유발 금지.",
+    "sr.4t":"유쾌한 월드 채팅, 기본 매너 준수","sr.4d":"약간의 신경전과 재미는 환영하지만, 선을 넘는 비방이나 괴롭힘은 금지입니다.",
     "sr.5t":"분쟁 조정","sr.5d":"규칙 위반은 R5/운영위원회에서 검토하여 공정하고 비례적인 조치를 취합니다.",
     "nr.label":"👑 NAP5 혜택 및 규칙",
     "nr.1t":"철저한 불가침","nr.1d":"NAP5 연맹 및 공식 아카데미 간 공격 일체 금지.",
@@ -657,15 +723,16 @@ const I18N={
   }},
   ja:{name:"日本語",t:{
     "hero.badge":"ステート移民募集中",
-    "hero.sub":"統制が取れ、トラブルのないSvS重視のステート。共に成長するアクティブな仲間を歓迎します。",
+    "hero.sub":"活気にあふれ、SvSに本気のステート。共に盛り上がり成長できるアクティブな仲間を歓迎します。",
+    "meme.title":"次の移住先をお探しですか？4501へどうぞ！",
     "meme.sub":"移民開始前にステートDiscordへ参加して所属先を見つけよう。",
-    "pill.1":"NAP5稼働中","pill.2":"SvS王城ローテーション","pill.3":"トラブルなし・公平なルール",
-    "nap.label":"👑 NAP5戦力ランキング","nap.acad":"アカデミー: [SNO] PXRACADEMY","nap.member":"NAP5同盟",
+    "pill.1":"NAP5稼働中","pill.2":"SvS王城ローテーション","pill.3":"活気あり・公平なルール",
+    "nap.label":"👑 ステート戦力ランキング","nap.acad":"NAP5 · アカデミー: [SNO] PXRACADEMY","nap.member":"NAP5同盟","nap.top8":"ステートTOP8同盟",
     "sr.label":"🌍 ステート全体ルール",
     "sr.1t":"無差別な都市攻撃禁止","sr.1d":"都市攻撃は合意されたPvPイベント（戦友の絆 / キルイベント）のみ。ゼロ化や執拗な攻撃は禁止。",
     "sr.2t":"採集タイル攻撃禁止","sr.2d":"KE期間中を除き、採集中のタイルや野営地への攻撃は厳禁。",
     "sr.3t":"無断の旗焼き禁止","sr.3d":"領土の境界については事前に同盟幹部へ連絡して交渉してください。",
-    "sr.4t":"世界チャットでの敬意","sr.4d":"暴言、嫌がらせ、トラブルの誘発は禁止。",
+    "sr.4t":"盛り上がり歓迎・節度あるチャット","sr.4d":"ちょっとした駆け引きや盛り上がりは歓迎！ただし個人への嫌がらせや誹謗中傷は禁止です。",
     "sr.5t":"紛争解決","sr.5d":"違反行為はR5/評議会が審査し、公平かつ適切な措置を取ります。",
     "nr.label":"👑 NAP5の特権とルール",
     "nr.1t":"厳格な不可侵","nr.1d":"NAP5同盟および公式アカデミー間の攻撃は一切禁止。",
@@ -686,15 +753,16 @@ const I18N={
   }},
   "zh-Hans":{name:"简体中文",t:{
     "hero.badge":"移民通道招募中",
-    "hero.sub":"管理有序、无内耗、专注SvS。欢迎活跃玩家与团队加入4501共同成长。",
+    "hero.sub":"氛围活跃、有激情、专注SvS。欢迎活跃玩家与团队加入4501一起热闹成长。",
+    "meme.title":"还在找下一个落脚点？就选 4501！",
     "meme.sub":"移民开启前先加入本州Discord，提前锁定心仪联盟。",
-    "pill.1":"活跃NAP5机制","pill.2":"SvS王城轮换","pill.3":"零内耗 · 规则公平",
-    "nap.label":"👑 NAP5战力榜","nap.acad":"二盟/学院: [SNO] PXRACADEMY","nap.member":"NAP5联盟",
+    "pill.1":"活跃NAP5机制","pill.2":"SvS王城轮换","pill.3":"气氛热烈 · 规则公平",
+    "nap.label":"👑 本州战力榜","nap.acad":"NAP5 · 学院: [SNO] PXRACADEMY","nap.member":"NAP5联盟","nap.top8":"本州前八联盟",
     "sr.label":"🌍 全州通用规则",
     "sr.1t":"禁止无故攻城","sr.1d":"攻城仅限约定PvP活动（战友情谊 / 杀敌活动）。严禁清零或恶意针对。",
     "sr.2t":"禁止撞矿","sr.2d":"除杀敌活动（KE）外，严禁攻击已占领的采集矿点或营地。",
     "sr.3t":"禁止随意烧旗","sr.3d":"领土边界问题请先联系联盟管理层协商。",
-    "sr.4t":"世界频道保持尊重","sr.4d":"禁止辱骂、骚扰或制造矛盾。",
+    "sr.4t":"适度整活有氛围，底线是尊重","sr.4d":"世界频道允许适度调侃和热闹互动，但严禁人身攻击与恶意骚扰。",
     "sr.5t":"争议仲裁","sr.5d":"违规行为由各盟R5/议会审核并给予公平合理的处理。",
     "nr.label":"👑 NAP5特权与规则",
     "nr.1t":"严格互不侵犯","nr.1d":"NAP5联盟及其官方学院之间零攻击。",
@@ -715,15 +783,16 @@ const I18N={
   }},
   "zh-Hant":{name:"繁體中文",t:{
     "hero.badge":"移民通道招募中",
-    "hero.sub":"管理有序、無內耗、專注SvS。歡迎活躍玩家與團隊加入4501共同成長。",
+    "hero.sub":"氣氛活躍、有激情、專注SvS。歡迎活躍玩家與團隊加入4501一起熱鬧成長。",
+    "meme.title":"還在找下一個落腳點？就選 4501！",
     "meme.sub":"移民開啟前先加入本州Discord，提前鎖定心儀聯盟。",
-    "pill.1":"活躍NAP5機制","pill.2":"SvS王城輪換","pill.3":"零內耗 · 規則公平",
-    "nap.label":"👑 NAP5戰力榜","nap.acad":"二盟/學院: [SNO] PXRACADEMY","nap.member":"NAP5聯盟",
+    "pill.1":"活躍NAP5機制","pill.2":"SvS王城輪換","pill.3":"氣氛熱烈 · 規則公平",
+    "nap.label":"👑 本州戰力榜","nap.acad":"NAP5 · 學院: [SNO] PXRACADEMY","nap.member":"NAP5聯盟","nap.top8":"本州前八聯盟",
     "sr.label":"🌍 全州通用規則",
     "sr.1t":"禁止無故攻城","sr.1d":"攻城僅限約定PvP活動（戰友情誼 / 殺敵活動）。嚴禁清零或惡意針對。",
     "sr.2t":"禁止撞礦","sr.2d":"除殺敵活動（KE）外，嚴禁攻擊已佔領的採集礦點或營地。",
     "sr.3t":"禁止隨意燒旗","sr.3d":"領土邊界問題請先聯繫聯盟管理層協商。",
-    "sr.4t":"世界頻道保持尊重","sr.4d":"禁止辱罵、騷擾或製造矛盾。",
+    "sr.4t":"適度整活有氛圍，底線是尊重","sr.4d":"世界頻道允許適度調侃和熱鬧互動，但嚴禁人身攻擊與惡意騷擾。",
     "sr.5t":"爭議仲裁","sr.5d":"違規行為由各盟R5/議會審核並給予公平合理的處理。",
     "nr.label":"👑 NAP5特權與規則",
     "nr.1t":"嚴格互不侵犯","nr.1d":"NAP5聯盟及其官方學院之間零攻擊。",
@@ -744,15 +813,16 @@ const I18N={
   }},
   ar:{name:"العربية",dir:"rtl",t:{
     "hero.badge":"تجنيد نقل الولايات مفتوح",
-    "hero.sub":"ولاية منظمة، بلا دراما، ومركّزة على SvS. نبحث عن لاعبين نشطين ومجموعات للنمو معنا.",
+    "hero.sub":"ولاية حيوية وتنافسية ومركّزة على SvS. نبحث عن لاعبين نشطين ومجموعات لإشعال الحماس والنمو معنا.",
+    "meme.title":"تبحث عن وجهتك القادمة؟ اختر 4501!",
     "meme.sub":"انضم إلى ديسكورد الولاية قبل فتح النقل لتجد تحالفك المناسب.",
-    "pill.1":"تحالف NAP5 نشط","pill.2":"تناوب قلعة SvS","pill.3":"بلا دراما وقوانين عادلة",
-    "nap.label":"👑 تصنيف القوة لـ NAP5","nap.acad":"الأكاديمية: [SNO] PXRACADEMY","nap.member":"تحالف NAP5",
+    "pill.1":"تحالف NAP5 نشط","pill.2":"تناوب قلعة SvS","pill.3":"حماس وتنافس · قوانين عادلة",
+    "nap.label":"👑 تصنيف قوة الولاية","nap.acad":"NAP5 · الأكاديمية: [SNO] PXRACADEMY","nap.member":"تحالف NAP5","nap.top8":"أفضل 8 تحالفات في الولاية",
     "sr.label":"🌍 قوانين الولاية العامة",
     "sr.1t":"ممنوع مهاجمة المدن بدون سبب","sr.1d":"تُحصر هجمات المدن في فعاليات PvP المتفق عليها فقط. ممنوع التصفير أو الاستهداف المتكرر.",
     "sr.2t":"ممنوع ضرب المناجم","sr.2d":"لا تهاجم مناجم الموارد المشغولة أو المعسكرات أبداً، باستثناء وقت حدث القتل KE.",
     "sr.3t":"ممنوع حرق الرايات عشوائياً","sr.3d":"تواصل مع قادة التحالف أولاً للتفاوض حول حدود الأراضي.",
-    "sr.4t":"الاحترام في الدردشة العالمية","sr.4d":"ممنوع الإساءة أو التحرش أو إثارة المشاكل.",
+    "sr.4t":"المزاح والتنافس مرحب به باحترام","sr.4d":"قليل من الحماس يبقي الدردشة العالمية حية — فقط بدون مضايقات شخصية أو تجاوز للحدود.",
     "sr.5t":"حل النزاعات","sr.5d":"تُراجع المخالفات من قِبل قادة R5 والمجلس بعقوبات عادلة ومتناسبة.",
     "nr.label":"👑 امتيازات وقوانين NAP5",
     "nr.1t":"عدم اعتداء صارم","nr.1d":"صفر هجمات بين تحالفات NAP5 وأكاديمياتها الرسمية.",
@@ -773,15 +843,16 @@ const I18N={
   }},
   tr:{name:"Türkçe",t:{
     "hero.badge":"Eyalet Transferi Alımları",
-    "hero.sub":"Düzenli, dramasız ve SvS odaklı. Bizimle büyüyecek aktif oyuncular ve gruplar arıyoruz.",
+    "hero.sub":"Rekabetçi, hareketli ve SvS odaklı. Heyecan katacak ve bizimle büyüyecek aktif oyuncular ve gruplar arıyoruz.",
+    "meme.title":"Yeni yuvanı mı arıyorsun? 4501'i seç!",
     "meme.sub":"Transfer açılmadan önce yerini ayırtmak için Eyalet Discord'umuza katıl.",
-    "pill.1":"Aktif NAP5","pill.2":"SvS Kale Rotasyonu","pill.3":"Sıfır Drama & Adil Kurallar",
-    "nap.label":"👑 NAP5 Güç Sıralaması","nap.acad":"Akademi: [SNO] PXRACADEMY","nap.member":"NAP5 İttifakı",
+    "pill.1":"Aktif NAP5","pill.2":"SvS Kale Rotasyonu","pill.3":"Eğlenceli & Adil Kurallar",
+    "nap.label":"👑 Eyalet Güç Sıralaması","nap.acad":"NAP5 · Akademi: [SNO] PXRACADEMY","nap.member":"NAP5 İttifakı","nap.top8":"Eyalet İlk 8 İttifakı",
     "sr.label":"🌍 Eyalet Geneli Kurallar",
     "sr.1t":"Sebepsiz Şehir Saldırısı YASAK","sr.1d":"Şehir saldırılarını anlaşmalı PvP etkinliklerine saklayın (Silah Arkadaşları / KE). Sıfırlama ve sürekli hedef alma yasaktır.",
     "sr.2t":"Kaynak Karosuna Saldırı YASAK","sr.2d":"KE etkinliği dışında dolu kaynak karolarına veya kamplara asla saldırmayın.",
     "sr.3t":"Rastgele Sancak Yakma YASAK","sr.3d":"Bölge sınırlarını görüşmek için önce ittifak liderliğine mesaj atın.",
-    "sr.4t":"Dünya Sohbetinde Saygı","sr.4d":"Toksiklik, taciz veya drama yasaktır.",
+    "sr.4t":"Tatlı Rekabet Serbest, Saygı Şart","sr.4d":"Biraz heyecan ve atışma Dünya Sohbetini canlı tutar — kişisel taciz ve sınırı aşmak yasaktır.",
     "sr.5t":"Anlaşmazlık Çözümü","sr.5d":"İhlaller R5'ler/Konsey tarafından incelenir ve adil, orantılı yaptırımlar uygulanır.",
     "nr.label":"👑 NAP5 Ayrıcalıkları ve Kuralları",
     "nr.1t":"Kesin Saldırmazlık","nr.1d":"NAP5 ittifakları ve resmi akademileri arasında sıfır saldırı.",
@@ -802,15 +873,16 @@ const I18N={
   }},
   ru:{name:"Русский",t:{
     "hero.badge":"Набор на трансфер штата",
-    "hero.sub":"Организованный штат без драмы, нацеленный на SvS. Ищем активных игроков и группы для совместного роста.",
+    "hero.sub":"Живой, боевой и нацеленный на SvS штат. Ищем активных игроков и группы, чтобы задать жару и расти вместе.",
+    "meme.title":"Ищешь новый дом? Выбирай 4501!",
     "meme.sub":"Заходи в Discord штата до открытия трансфера, чтобы выбрать альянс.",
-    "pill.1":"Активный NAP5","pill.2":"Ротация Замка SvS","pill.3":"Без драмы и честные правила",
-    "nap.label":"👑 Рейтинг силы NAP5","nap.acad":"Академия: [SNO] PXRACADEMY","nap.member":"Альянс NAP5",
+    "pill.1":"Активный NAP5","pill.2":"Ротация Замка SvS","pill.3":"Живой чат и честные правила",
+    "nap.label":"👑 Рейтинг силы штата","nap.acad":"NAP5 · Академия: [SNO] PXRACADEMY","nap.member":"Альянс NAP5","nap.top8":"Топ-8 альянс штата",
     "sr.label":"🌍 Общие правила штата",
     "sr.1t":"НЕТ атакам на города без причины","sr.1d":"Атаки на города только во время согласованных PvP-событий (Братья по оружию / KE). Без обнуления и преследования.",
     "sr.2t":"НЕТ атакам на плитки","sr.2d":"Никогда не атакуйте занятые плитки ресурсов и лагеря, кроме времени KE.",
     "sr.3t":"НЕТ случайному сжиганию знамён","sr.3d":"Сначала напишите лидерам альянса, чтобы договориться о границах территории.",
-    "sr.4t":"Уважение в мировом чате","sr.4d":"Никакой токсичности, оскорблений и драмы.",
+    "sr.4t":"Огонёк приветствуется, но с уважением","sr.4d":"Немного перчинки оживляет мировой чат — главное без личных оскорблений и перегибов.",
     "sr.5t":"Разрешение споров","sr.5d":"Нарушения рассматриваются R5/Советом со справедливыми и соразмерными последствиями.",
     "nr.label":"👑 Привилегии и правила NAP5",
     "nr.1t":"Строгое ненападение","nr.1d":"Ноль атак между альянсами NAP5 и их официальными академиями.",
@@ -831,15 +903,16 @@ const I18N={
   }},
   pl:{name:"Polski",t:{
     "hero.badge":"Rekrutacja · Transfer Stanu",
-    "hero.sub":"Zorganizowany stan bez dram, skupiony na SvS. Szukamy aktywnych graczy i grup do wspólnego rozwoju.",
+    "hero.sub":"Pełen życia, ambitny stan skupiony na SvS. Szukamy aktywnych graczy i grup, którzy dodadzą ognia i rozwiną się z nami.",
+    "meme.title":"Szukasz nowego domu? Wybierz 4501!",
     "meme.sub":"Dołącz do Discorda Stanu przed otwarciem transferu, aby znaleźć swój sojusz.",
-    "pill.1":"Aktywny NAP5","pill.2":"Rotacja Zamku SvS","pill.3":"Zero dram i uczciwe zasady",
-    "nap.label":"👑 Ranking Mocy NAP5","nap.acad":"Akademia: [SNO] PXRACADEMY","nap.member":"Sojusz NAP5",
+    "pill.1":"Aktywny NAP5","pill.2":"Rotacja Zamku SvS","pill.3":"Dobra energia i uczciwe zasady",
+    "nap.label":"👑 Ranking Mocy Stanu","nap.acad":"NAP5 · Akademia: [SNO] PXRACADEMY","nap.member":"Sojusz NAP5","nap.top8":"Sojusz Top 8 Stanu",
     "sr.label":"🌍 Zasady Ogólno-Stanowe",
     "sr.1t":"ZAKAZ Ataków na Miasta bez Prowokacji","sr.1d":"Ataki na miasta tylko podczas uzgodnionych wydarzeń PvP (Bracia Broni / KE). Zakaz zerowania i nękania.",
     "sr.2t":"ZAKAZ Bicia Płytek","sr.2d":"Nigdy nie atakuj zajętych pól surowców ani obozów, z wyjątkiem czasu KE.",
     "sr.3t":"ZAKAZ Losowego Palenia Sztandarów","sr.3d":"Najpierw napisz do liderów sojuszu, aby ustalić granice terytorium.",
-    "sr.4t":"Szacunek na Czacie Świata","sr.4d":"Zero toksyczności, nękania i dram.",
+    "sr.4t":"Lekki dym mile widziany, ale z szacunkiem","sr.4d":"Odrobina pikanterii ożywia Czat Świata — byle bez osobistego nękania i przekraczania granic.",
     "sr.5t":"Rozwiązywanie Sporów","sr.5d":"Naruszenia są oceniane przez R5/Radę z uczciwymi, proporcjonalnymi konsekwencjami.",
     "nr.label":"👑 Przywileje i Zasady NAP5",
     "nr.1t":"Ścisła Nieagresja","nr.1d":"Zero ataków między sojuszami NAP5 i ich oficjalnymi akademiami.",
