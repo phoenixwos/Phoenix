@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State 4501 · Official Transfer Recruitment · Whiteout Survival</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:radial-gradient(circle at 50% 0%, #243f63 0%, #102036 45%, #09111e 80%, #160a03 100%);
+  min-height:100vh;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+::selection{background:#ff7a2e;color:#fff;}
+
+/* Ambient Ice & Fire Glow */
+.bg-glow{
+  position:fixed;
+  top:-120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:520px;
+  height:360px;
+  background:radial-gradient(circle, rgba(255,122,46,0.18) 0%, rgba(56,189,248,0.08) 45%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.page{
+  position:relative;
+  z-index:1;
+  max-width:480px;
+  margin:0 auto;
+  padding:28px 20px 64px;
+}
+
+/* HEADER */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:28px;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:10px 14px;
+  border-radius:16px;
+}
+.logo-row{display:flex;align-items:center;gap:10px;}
+.logo{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  border:1.5px solid rgba(255,146,72,0.6);
+  box-shadow:0 0 18px rgba(255,122,46,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  background:linear-gradient(135deg,#ff9a52,#e05312);
+}
+.brand{font-family:'Baloo 2';font-weight:900;font-size:1.15rem;color:#fff;letter-spacing:.03em;}
+.brand em{color:#ff8a3d;font-style:normal;}
+
+.lang-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  color:#fff;
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.76rem;
+  padding:7px 13px;
+  border-radius:11px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .2s;
+}
+.lang-btn:hover{background:rgba(255,122,46,0.2);border-color:rgba(255,122,46,0.4);}
+
+/* HERO */
+.hero{text-align:center;padding:8px 0 22px;}
+.state-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#ffb07a;
+  background:linear-gradient(90deg, rgba(255,122,46,0.18), rgba(232,90,24,0.1));
+  border:1px solid rgba(255,122,46,0.38);
+  padding:6px 15px;
+  border-radius:20px;
+  margin-bottom:14px;
+  box-shadow:0 4px 15px rgba(255,122,46,0.15);
+}
+.pulse-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 8px #4ade80;
+}
+.hero h1{
+  font-family:'Baloo 2';
+  font-weight:900;
+  font-size:3rem;
+  line-height:.95;
+  letter-spacing:-.01em;
+  text-shadow:0 4px 24px rgba(255,122,46,0.35);
+}
+.hero h1 em{
+  background:linear-gradient(180deg,#ffb37c 0%,#ff7a2e 55%,#e05312 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-style:normal;
+  display:block;
+  font-size:3.5rem;
+}
+.hero .sub{
+  font-size:.94rem;
+  color:rgba(255,255,255,0.72);
+  margin-top:14px;
+  line-height:1.6;
+  padding:0 6px;
+}
+
+/* BUNNY MEME CARD */
+.meme-card{
+  margin:18px 0 24px;
+  padding:18px 16px;
+  background:linear-gradient(145deg, rgba(255,122,46,0.12), rgba(15,28,46,0.75));
+  border:1px solid rgba(255,122,46,0.28);
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 10px 28px rgba(0,0,0,0.25);
+  position:relative;
+  overflow:hidden;
+}
+.meme-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#ff8a3d,transparent);
+}
+.meme-ascii{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size:.75rem;
+  line-height:1.38;
+  color:#f8fafc;
+  white-space:pre;
+  display:inline-block;
+  text-align:left;
+  margin-bottom:10px;
+}
+.meme-punch{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.92rem;
+  color:#ffb07a;
+}
+
+/* HIGHLIGHTS PILLS */
+.pills-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 28px;}
+.pill-item{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.78rem;
+  color:rgba(255,255,255,0.88);
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;
+  padding:8px 14px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* SECTION HEADERS */
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.section-label{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:#ff9248;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.section-tag{
+  font-family:'Fredoka';
+  font-size:.66rem;
+  color:rgba(255,255,255,0.45);
+  background:rgba(255,255,255,0.06);
+  padding:3px 9px;
+  border-radius:8px;
+}
+
+/* RANKING / NAP5 */
+.rank-list{display:flex;flex-direction:column;gap:9px;margin-bottom:30px;}
+.rk{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  padding:12px 14px;
+  transition:transform .15s;
+}
+.rk.top1{
+  background:linear-gradient(90deg, rgba(255,146,72,0.18), rgba(255,255,255,0.05));
+  border-color:rgba(255,146,72,0.45);
+  box-shadow:0 4px 18px rgba(255,122,46,0.12);
+}
+.rk.top2{border-color:rgba(148,163,184,0.3);}
+.rk.top3{border-color:rgba(217,119,6,0.3);}
+
+.rk-num{
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:rgba(255,255,255,0.09);
+  font-family:'Baloo 2';
+  font-weight:800;
+  font-size:.9rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,0.85);
+  flex:none;
+}
+.rk.top1 .rk-num{background:linear-gradient(180deg,#ffb057,#e85a18);color:#fff;box-shadow:0 2px 8px rgba(255,122,46,0.4);}
+.rk.top2 .rk-num{background:linear-gradient(180deg,#cbd5e1,#64748b);color:#0f172a;}
+.rk.top3 .rk-num{background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff;}
+
+.rk-info{flex:1;min-width:0;}
+.rk-info b{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.92rem;
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#fff;
+}
+.rk-info span{font-size:.72rem;color:rgba(255,255,255,0.5);}
+.rk-pwr{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.84rem;
+  color:#ff9b54;
+  background:rgba(255,122,46,0.1);
+  border:1px solid rgba(255,122,46,0.22);
+  padding:4px 9px;
+  border-radius:8px;
+  flex:none;
+}
+
+/* RULES CARDS */
+.rules-list{display:flex;flex-direction:column;gap:9px;margin-bottom:30px;}
+.rule{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px 14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+}
+.rule .ric{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.1rem;
+  flex:none;
+}
+.rule b{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:.89rem;
+  display:block;
+  margin-bottom:3px;
+  color:#fff;
+}
+.rule span{
+  font-size:.77rem;
+  color:rgba(255,255,255,0.62);
+  line-height:1.45;
+  display:block;
+}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(255,122,46,0.35),transparent);margin:30px 0;}
+
+/* JOIN CTA BOX */
+.join-box{
+  background:linear-gradient(165deg, rgba(255,122,46,0.12) 0%, rgba(16,32,54,0.85) 100%);
+  border:1px solid rgba(255,122,46,0.32);
+  border-radius:20px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 12px 32px rgba(0,0,0,0.3);
+}
+.join-title{font-family:'Baloo 2';font-weight:800;font-size:1.7rem;line-height:1.1;margin-bottom:8px;}
+.join-sub{font-size:.87rem;color:rgba(255,255,255,0.68);margin-bottom:22px;line-height:1.55;}
+.join-steps{display:flex;flex-direction:column;gap:13px;margin-bottom:24px;text-align:left;}
+.jstep{display:flex;align-items:flex-start;gap:12px;}
+.jnum{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ff9248,#e85a18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Baloo 2';
+  font-weight:800;
+  font-size:.88rem;
+  flex:none;
+  box-shadow:0 3px 10px rgba(255,122,46,0.45);
+}
+.jstep .jt{font-family:'Fredoka';font-weight:600;font-size:.9rem;margin-top:2px;color:#fff;}
+.jstep .jd{font-size:.76rem;color:rgba(255,255,255,0.58);margin-top:2px;line-height:1.4;}
+
+.btn-fire{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  text-align:center;
+  background:linear-gradient(180deg,#ff984f,#e85a18);
+  color:#fff;
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:1.05rem;
+  padding:16px;
+  border-radius:15px;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 4px 0 #b8410c, 0 10px 26px rgba(255,122,46,0.4);
+  text-decoration:none;
+  transition:transform .1s, filter .15s;
+}
+.btn-fire:hover{filter:brightness(1.06);}
+.btn-fire:active{transform:translateY(3px);box-shadow:0 1px 0 #b8410c;}
+
+.copy-row{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.copy-btn{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  color:rgba(255,255,255,0.8);
+  font-family:'Fredoka';
+  font-size:.76rem;
+  padding:7px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.copy-btn:hover{background:rgba(255,255,255,0.12);}
+
+.note-box{
+  margin-top:16px;
+  font-size:.78rem;
+  color:rgba(255,255,255,0.6);
+  background:rgba(0,0,0,0.2);
+  padding:10px 12px;
+  border-radius:11px;
+}
+
+/* LANG MODAL */
+.lang-menu{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  max-width:480px;
+  margin:0 auto;
+  background:#0f1e2e;
+  border-top:1px solid rgba(255,122,46,0.3);
+  border-radius:20px 20px 0 0;
+  padding:18px 16px 24px;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  z-index:60;
+  display:none;
+  box-shadow:0 -10px 30px rgba(0,0,0,0.5);
+}
+.lang-menu.open{display:grid;}
+.lang-menu button{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.8);
+  font-family:'Inter';
+  font-size:.84rem;
+  padding:11px 8px;
+  border-radius:11px;
+  cursor:pointer;
+  text-align:center;
+}
+.lang-menu button.active{
+  color:#ff9248;
+  font-weight:600;
+  border-color:rgba(255,122,46,0.5);
+  background:rgba(255,122,46,0.12);
+}
+.lang-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,0.65);display:none;}
+.lang-overlay.open{display:block;}
+
+footer{text-align:center;font-family:'Fredoka';font-size:.7rem;color:rgba(255,255,255,0.28);padding-top:28px;}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="top">
+    <div class="logo-row">
+      <div class="logo">👑</div>
+      <div class="brand">STATE <em>4501</em></div>
+    </div>
+    <button class="lang-btn" id="langBtn">🌐 <span id="langLabel">EN</span></button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="state-badge"><span class="pulse-dot"></span> <span data-i18n="hero.badge">State Transfer Recruitment</span></div>
+    <h1>STATE <em>4501</em></h1>
+    <div class="sub" data-i18n="hero.sub">Organized, drama-free, and SvS-focused. Looking for active players and groups to grow with us.</div>
+  </div>
+
+  <!-- BUNNY MEME CALLOUT -->
+  <div class="meme-card">
+    <div class="meme-ascii">Where to transfer???
+ʷʰᵉʳᵉ    👀      ʷʰᵉʳᵉ     👀
+       ʷʰᵉʳᵉ     👀     ʷʰᵉʳᵉ
+{\__/}
+( • - •)
+/&gt;☕\.  oh yeah, duh, 4501!!!</div>
+    <div class="meme-punch" data-i18n="meme.sub">Join our State Discord before transfer opens to find your home.</div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="pills-row">
+    <div class="pill-item">🤝 <span data-i18n="pill.1">Active NAP5</span></div>
+    <div class="pill-item">⚔️ <span data-i18n="pill.2">SvS Castle Rotation</span></div>
+    <div class="pill-item">🛡️ <span data-i18n="pill.3">Zero Drama & Fair Rules</span></div>
+  </div>
+
+  <!-- TOP ALLIANCES (NAP5) -->
+  <div class="section-head">
+    <div class="section-label" data-i18n="nap.label">👑 NAP5 Power Ranking</div>
+    <div class="section-tag">TOP 5</div>
+  </div>
+  <div class="rank-list">
+    <div class="rk top1">
+      <div class="rk-num">1</div>
+      <div class="rk-info"><b>[PXR] PhoenixRising</b><span data-i18n="nap.acad">Academy: [SNO] PXRACADEMY</span></div>
+      <div class="rk-pwr">9.60B</div>
+    </div>
+    <div class="rk top2">
+      <div class="rk-num">2</div>
+      <div class="rk-info"><b>[SSR] SeekStrikeRule</b><span data-i18n="nap.member">NAP5 Alliance</span></div>
+      <div class="rk-pwr">9.21B</div>
+    </div>
+    <div class="rk top3">
+      <div class="rk-num">3</div>
+      <div class="rk-info"><b>[EOS] ·Jörmungandr</b><span data-i18n="nap.member">NAP5 Alliance</span></div>
+      <div class="rk-pwr">8.32B</div>
+    </div>
+    <div class="rk">
+      <div class="rk-num">4</div>
+      <div class="rk-info"><b>[RAW] ReadyAndWet</b><span data-i18n="nap.member">NAP5 Alliance</span></div>
+      <div class="rk-pwr">7.66B</div>
+    </div>
+    <div class="rk">
+      <div class="rk-num">5</div>
+      <div class="rk-info"><b>[VIP] LEGION</b><span data-i18n="nap.member">NAP5 Alliance</span></div>
+      <div class="rk-pwr">5.23B</div>
+    </div>
+  </div>
+
+  <!-- STATE-WIDE RULES -->
+  <div class="section-head">
+    <div class="section-label" data-i18n="sr.label">🌍 State-Wide Rules</div>
+    <div class="section-tag">V2.0 · ALL</div>
+  </div>
+  <div class="rules-list">
+    <div class="rule"><div class="ric">🛡️</div><div><b data-i18n="sr.1t">NO Unprovoked City Attacks</b><span data-i18n="sr.1d">Keep city attacks for agreed PvP events (Brothers in Arms / Kill Event). No zeroing or repeated targeting.</span></div></div>
+    <div class="rule"><div class="ric">⛏️</div><div><b data-i18n="sr.2t">NO Tile Hits</b><span data-i18n="sr.2d">Never attack occupied gathering tiles or encampments, except during KE.</span></div></div>
+    <div class="rule"><div class="ric">🚩</div><div><b data-i18n="sr.3t">NO Random Banner Burns</b><span data-i18n="sr.3d">Message alliance leadership first to negotiate territory borders.</span></div></div>
+    <div class="rule"><div class="ric">💬</div><div><b data-i18n="sr.4t">Respect in World Chat</b><span data-i18n="sr.4d">No toxicity, harassment, or drama.</span></div></div>
+    <div class="rule"><div class="ric">⚖️</div><div><b data-i18n="sr.5t">Dispute Resolution</b><span data-i18n="sr.5d">Violations are reviewed by R5s/Council with fair, proportionate consequences.</span></div></div>
+  </div>
+
+  <!-- NAP5 RULES -->
+  <div class="section-head">
+    <div class="section-label" data-i18n="nr.label">👑 NAP5 Privileges & Rules</div>
+    <div class="section-tag">NAP5</div>
+  </div>
+  <div class="rules-list">
+    <div class="rule"><div class="ric">🤝</div><div><b data-i18n="nr.1t">Strict Non-Aggression</b><span data-i18n="nr.1d">Zero attacks between NAP5 alliances and their official academies.</span></div></div>
+    <div class="rule"><div class="ric">🏰</div><div><b data-i18n="nr.2t">Fair Objective Sharing</b><span data-i18n="nr.2d">Coordinated allocation of Fortresses & Strongholds.</span></div></div>
+    <div class="rule"><div class="ric">🚫</div><div><b data-i18n="nr.3t">NO Facility Duplicates</b><span data-i18n="nr.3d">One facility type per alliance.</span></div></div>
+    <div class="rule"><div class="ric">🔄</div><div><b data-i18n="nr.4t">NO Alliance Jumping</b><span data-i18n="nr.4d">Do not switch alliances to double-claim Facility, Fortress, or Stronghold rewards.</span></div></div>
+    <div class="rule"><div class="ric">🧲</div><div><b data-i18n="nr.5t">NO Poaching</b><span data-i18n="nr.5d">Do not recruit active members from other NAP5 alliances.</span></div></div>
+    <div class="rule"><div class="ric">⚔️</div><div><b data-i18n="nr.6t">SvS Commitment</b><span data-i18n="nr.6d">NAP5 members share SvS strategy, Sunfire Castle rotation, and must actively contribute to state prep/battle.</span></div></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- JOIN / DISCORD -->
+  <div class="join-box">
+    <div class="join-title" data-i18n="jn.title">Transfer to State 4501</div>
+    <div class="join-sub" data-i18n="jn.sub">Whether you are a solo player or a full group looking for an alliance spot, hop into our State Discord to talk with leadership.</div>
+    <div class="join-steps">
+      <div class="jstep"><div class="jnum">1</div><div><div class="jt" data-i18n="jn.1t">Join the State 4501 Discord</div><div class="jd" data-i18n="jn.1d">Introduce yourself, your power/furnace level, and your timezone.</div></div></div>
+      <div class="jstep"><div class="jnum">2</div><div><div class="jt" data-i18n="jn.2t">Connect with Alliance Leaders</div><div class="jd" data-i18n="jn.2d">Find the alliance that matches your event times (Bear Trap, Foundry, Canyon).</div></div></div>
+      <div class="jstep"><div class="jnum">3</div><div><div class="jt" data-i18n="jn.3t">Reserve your Transfer Pass spot</div><div class="jd" data-i18n="jn.3d">Confirm your invite with R4/R5 before the transfer window closes.</div></div></div>
+    </div>
+
+    <a href="https://discord.gg/qvv9m6Bt7" target="_blank" rel="noopener" class="btn-fire" data-i18n="jn.discord">💬 Join State 4501 Discord</a>
+
+    <div class="copy-row">
+      <button type="button" class="copy-btn" id="copyDiscordBtn" data-i18n="jn.copy">📋 Copy Discord Invite</button>
+    </div>
+
+    <div class="note-box" data-i18n="jn.note">❓ Unsure about a rule or border? Message an R4/R5 first! 👑</div>
+  </div>
+
+</div>
+
+<!-- LANG OVERLAY -->
+<div class="lang-overlay" id="langOverlay"></div>
+<div class="lang-menu" id="langMenu"></div>
+
+<footer>State 4501 · Whiteout Survival · Not affiliated with Century Games</footer>
+
+<script>
+const I18N={
+  en:{name:"English",t:{
+    "hero.badge":"State Transfer Recruitment",
+    "hero.sub":"Organized, drama-free, and SvS-focused. Looking for active players and groups to grow with us.",
+    "meme.sub":"Join our State Discord before transfer opens to find your home.",
+    "pill.1":"Active NAP5","pill.2":"SvS Castle Rotation","pill.3":"Zero Drama & Fair Rules",
+    "nap.label":"👑 NAP5 Power Ranking","nap.acad":"Academy: [SNO] PXRACADEMY","nap.member":"NAP5 Alliance",
+    "sr.label":"🌍 State-Wide Rules",
+    "sr.1t":"NO Unprovoked City Attacks","sr.1d":"Keep city attacks for agreed PvP events (Brothers in Arms / Kill Event). No zeroing or repeated targeting.",
+    "sr.2t":"NO Tile Hits","sr.2d":"Never attack occupied gathering tiles or encampments, except during KE.",
+    "sr.3t":"NO Random Banner Burns","sr.3d":"Message alliance leadership first to negotiate territory borders.",
+    "sr.4t":"Respect in World Chat","sr.4d":"No toxicity, harassment, or drama.",
+    "sr.5t":"Dispute Resolution","sr.5d":"Violations are reviewed by R5s/Council with fair, proportionate consequences.",
+    "nr.label":"👑 NAP5 Privileges & Rules",
+    "nr.1t":"Strict Non-Aggression","nr.1d":"Zero attacks between NAP5 alliances and their official academies.",
+    "nr.2t":"Fair Objective Sharing","nr.2d":"Coordinated allocation of Fortresses & Strongholds.",
+    "nr.3t":"NO Facility Duplicates","nr.3d":"One facility type per alliance.",
+    "nr.4t":"NO Alliance Jumping","nr.4d":"Do not switch alliances to double-claim Facility, Fortress, or Stronghold rewards.",
+    "nr.5t":"NO Poaching","nr.5d":"Do not recruit active members from other NAP5 alliances.",
+    "nr.6t":"SvS Commitment","nr.6d":"NAP5 members share SvS strategy, Sunfire Castle rotation, and must actively contribute to state prep/battle.",
+    "jn.title":"Transfer to State 4501",
+    "jn.sub":"Whether you are a solo player or a full group looking for an alliance spot, hop into our State Discord to talk with leadership.",
+    "jn.1t":"Join the State 4501 Discord","jn.1d":"Introduce yourself, your power/furnace level, and your timezone.",
+    "jn.2t":"Connect with Alliance Leaders","jn.2d":"Find the alliance that matches your event times (Bear Trap, Foundry, Canyon).",
+    "jn.3t":"Reserve your Transfer Pass spot","jn.3d":"Confirm your invite with R4/R5 before the transfer window closes.",
+    "jn.discord":"💬 Join State 4501 Discord",
+    "jn.copy":"📋 Copy Discord Invite",
+    "jn.copied":"✅ Discord Link Copied!",
+    "jn.note":"❓ Unsure about a rule or border? Message an R4/R5 first! 👑"
+  }},
+  es:{name:"Español",t:{
+    "hero.badge":"Reclutamiento · Transferencia de Estado",
+    "hero.sub":"Organizados, sin drama y enfocados en SvS. Buscamos jugadores activos y grupos para crecer juntos.",
+    "meme.sub":"Entra al Discord del Estado antes de que abra la transferencia para encontrar tu alianza.",
+    "pill.1":"NAP5 Activo","pill.2":"Rotación de Castillo SvS","pill.3":"Cero Drama y Reglas Justas",
+    "nap.label":"👑 Ranking de Poder NAP5","nap.acad":"Academia: [SNO] PXRACADEMY","nap.member":"Alianza NAP5",
+    "sr.label":"🌍 Reglas de Todo el Estado",
+    "sr.1t":"NO Ataques a Ciudades sin Provocación","sr.1d":"Reserva los ataques a ciudades para eventos PvP acordados (Hermanos en Armas / KE). Prohibido dejar a cero o acosar.",
+    "sr.2t":"NO Golpes a Minas / Recursos","sr.2d":"Nunca ataques nodos de recolección ocupados ni campamentos, excepto durante KE.",
+    "sr.3t":"NO Quemar Estandartes al Azar","sr.3d":"Habla primero con los líderes de la alianza para negociar fronteras de territorio.",
+    "sr.4t":"Respeto en el Chat Mundial","sr.4d":"Prohibida la toxicidad, el acoso o el drama.",
+    "sr.5t":"Resolución de Conflictos","sr.5d":"Las infracciones las revisan los R5 / Consejo con consecuencias justas y proporcionadas.",
+    "nr.label":"👑 Privilegios y Reglas NAP5",
+    "nr.1t":"No Agresión Estricta","nr.1d":"Cero ataques entre alianzas NAP5 y sus academias oficiales.",
+    "nr.2t":"Reparto Justo de Objetivos","nr.2d":"Asignación coordinada de Fortalezas y Bastiones.",
+    "nr.3t":"NO Duplicar Instalaciones","nr.3d":"Un tipo de instalación por alianza.",
+    "nr.4t":"NO Saltar entre Alianzas","nr.4d":"No cambies de alianza para reclamar doble recompensa de Instalaciones, Fortalezas o Bastiones.",
+    "nr.5t":"NO Robar Miembros (Poaching)","nr.5d":"No reclutes miembros activos de otras alianzas del NAP5.",
+    "nr.6t":"Compromiso SvS","nr.6d":"Los miembros NAP5 comparten estrategia SvS, rotación del Castillo Solar y contribuyen activamente en preparación y batalla.",
+    "jn.title":"Transfiérete al Estado 4501",
+    "jn.sub":"Tanto si vienes solo como en grupo buscando hueco en una alianza, entra al Discord del estado para hablar con los líderes.",
+    "jn.1t":"Entra al Discord del Estado 4501","jn.1d":"Preséntate con tu nivel de poder/caldera y tu zona horaria.",
+    "jn.2t":"Habla con los Líderes de Alianza","jn.2d":"Encuentra la alianza que mejor encaje con tus horarios (Trampa de Oso, Fundición, Cañón).",
+    "jn.3t":"Reserva tu Pase de Transferencia","jn.3d":"Confirma tu invitación con un R4/R5 antes de que cierre la ventana.",
+    "jn.discord":"💬 Entrar al Discord del Estado 4501",
+    "jn.copy":"📋 Copiar enlace de Discord",
+    "jn.copied":"✅ ¡Enlace de Discord copiado!",
+    "jn.note":"❓ ¿Dudas sobre una regla o frontera? ¡Escribe primero a un R4/R5! 👑"
+  }},
+  ko:{name:"한국어",t:{
+    "hero.badge":"서버 이전 모집 중",
+    "hero.sub":"체계적이고 분쟁 없는 SvS 중심 서버. 함께 성장할 활동적인 유저와 그룹을 찾습니다.",
+    "meme.sub":"이전이 열리기 전에 서버 디스코드에 참여해 보금자리를 찾으세요.",
+    "pill.1":"활발한 NAP5","pill.2":"SvS 왕성 로테이션","pill.3":"분쟁 없는 공정한 규칙",
+    "nap.label":"👑 NAP5 전투력 순위","nap.acad":"아카데미: [SNO] PXRACADEMY","nap.member":"NAP5 연맹",
+    "sr.label":"🌍 서버 전체 규칙",
+    "sr.1t":"무단 도시 공격 금지","sr.1d":"도시 공격은 합의된 PvP 이벤트(전우애 / 킬 이벤트)에만 허용됩니다. 제로잉 및 반복 공격 금지.",
+    "sr.2t":"채집지 공격 금지","sr.2d":"킬 이벤트(KE) 기간을 제외하고 점유된 채집지나 야영지를 공격하지 마세요.",
+    "sr.3t":"무단 깃발 소각 금지","sr.3d":"영토 경계 협상을 위해 먼저 연맹 운영진에게 연락하세요.",
+    "sr.4t":"월드 채팅 매너 준수","sr.4d":"비방, 괴롭힘, 분쟁 유발 금지.",
+    "sr.5t":"분쟁 조정","sr.5d":"규칙 위반은 R5/운영위원회에서 검토하여 공정하고 비례적인 조치를 취합니다.",
+    "nr.label":"👑 NAP5 혜택 및 규칙",
+    "nr.1t":"철저한 불가침","nr.1d":"NAP5 연맹 및 공식 아카데미 간 공격 일체 금지.",
+    "nr.2t":"공정한 거점 분배","nr.2d":"요새와 성채의 조율된 배분.",
+    "nr.3t":"시설 중복 점유 금지","nr.3d":"연맹당 동일 유형 시설 1개만 보유.",
+    "nr.4t":"연맹 이동 보상 중복 수령 금지","nr.4d":"시설, 요새, 성채 보상을 이중 수령하기 위한 연맹 이동 금지.",
+    "nr.5t":"인원 빼가기 금지","nr.5d":"다른 NAP5 연맹의 활동 멤버 스카우트 금지.",
+    "nr.6t":"SvS 참여 의무","nr.6d":"NAP5 연맹은 SvS 전략과 태양성 로테이션을 공유하고 준비 및 전투에 적극 참여합니다.",
+    "jn.title":"4501 서버로 이전하세요",
+    "jn.sub":"개인 유저든 단체 이전이든, 서버 디스코드에 오셔서 운영진과 대화해 보세요.",
+    "jn.1t":"4501 서버 디스코드 참가","jn.1d":"전투력/용광로 레벨과 활동 시간대를 간단히 소개해 주세요.",
+    "jn.2t":"연맹 운영진과 상담","jn.2d":"곰 사냥, 무기 공장, 협곡 충돌 시간이 맞는 연맹을 찾아보세요.",
+    "jn.3t":"이전 초대권 자리 예약","jn.3d":"이전 기간 종료 전 R4/R5에게 초대를 확정받으세요.",
+    "jn.discord":"💬 4501 서버 디스코드 참가",
+    "jn.copy":"📋 디스코드 초대 링크 복사",
+    "jn.copied":"✅ 디스코드 링크가 복사되었습니다!",
+    "jn.note":"❓ 규칙이나 영토가 헷갈리나요? 먼저 R4/R5에게 문의하세요! 👑"
+  }},
+  ja:{name:"日本語",t:{
+    "hero.badge":"ステート移民募集中",
+    "hero.sub":"統制が取れ、トラブルのないSvS重視のステート。共に成長するアクティブな仲間を歓迎します。",
+    "meme.sub":"移民開始前にステートDiscordへ参加して所属先を見つけよう。",
+    "pill.1":"NAP5稼働中","pill.2":"SvS王城ローテーション","pill.3":"トラブルなし・公平なルール",
+    "nap.label":"👑 NAP5戦力ランキング","nap.acad":"アカデミー: [SNO] PXRACADEMY","nap.member":"NAP5同盟",
+    "sr.label":"🌍 ステート全体ルール",
+    "sr.1t":"無差別な都市攻撃禁止","sr.1d":"都市攻撃は合意されたPvPイベント（戦友の絆 / キルイベント）のみ。ゼロ化や執拗な攻撃は禁止。",
+    "sr.2t":"採集タイル攻撃禁止","sr.2d":"KE期間中を除き、採集中のタイルや野営地への攻撃は厳禁。",
+    "sr.3t":"無断の旗焼き禁止","sr.3d":"領土の境界については事前に同盟幹部へ連絡して交渉してください。",
+    "sr.4t":"世界チャットでの敬意","sr.4d":"暴言、嫌がらせ、トラブルの誘発は禁止。",
+    "sr.5t":"紛争解決","sr.5d":"違反行為はR5/評議会が審査し、公平かつ適切な措置を取ります。",
+    "nr.label":"👑 NAP5の特権とルール",
+    "nr.1t":"厳格な不可侵","nr.1d":"NAP5同盟および公式アカデミー間の攻撃は一切禁止。",
+    "nr.2t":"目標の公平な分配","nr.2d":"砦と要塞の計画的な割り当て。",
+    "nr.3t":"施設の重複禁止","nr.3d":"1同盟につき各施設タイプ1つまで。",
+    "nr.4t":"同盟渡り歩き禁止","nr.4d":"施設・砦・要塞の報酬を二重取りするための同盟移動は禁止。",
+    "nr.5t":"引き抜き禁止","nr.5d":"他のNAP5同盟のアクティブメンバーの勧誘禁止。",
+    "nr.6t":"SvSへの貢献","nr.6d":"NAP5はSvS戦略と太陽城ローテーションを共有し、準備戦・王城戦に積極参加します。",
+    "jn.title":"ステート4501へ移民しよう",
+    "jn.sub":"ソロでもグループでも大歓迎。まずはステートDiscordで幹部と話しましょう。",
+    "jn.1t":"ステート4501のDiscordに参加","jn.1d":"戦力・大溶鉱炉レベル・活動時間帯を教えてください。",
+    "jn.2t":"同盟リーダーと相談","jn.2d":"熊狩行動・工場・峡谷の時間帯が合う同盟を見つけましょう。",
+    "jn.3t":"移民招待枠を確保","jn.3d":"移民期間終了前にR4/R5と招待を確定させてください。",
+    "jn.discord":"💬 ステート4501 Discordに参加",
+    "jn.copy":"📋 Discord招待リンクをコピー",
+    "jn.copied":"✅ リンクをコピーしました！",
+    "jn.note":"❓ ルールや境界線に迷ったら、まずR4/R5へ連絡を！ 👑"
+  }},
+  "zh-Hans":{name:"简体中文",t:{
+    "hero.badge":"移民通道招募中",
+    "hero.sub":"管理有序、无内耗、专注SvS。欢迎活跃玩家与团队加入4501共同成长。",
+    "meme.sub":"移民开启前先加入本州Discord，提前锁定心仪联盟。",
+    "pill.1":"活跃NAP5机制","pill.2":"SvS王城轮换","pill.3":"零内耗 · 规则公平",
+    "nap.label":"👑 NAP5战力榜","nap.acad":"二盟/学院: [SNO] PXRACADEMY","nap.member":"NAP5联盟",
+    "sr.label":"🌍 全州通用规则",
+    "sr.1t":"禁止无故攻城","sr.1d":"攻城仅限约定PvP活动（战友情谊 / 杀敌活动）。严禁清零或恶意针对。",
+    "sr.2t":"禁止撞矿","sr.2d":"除杀敌活动（KE）外，严禁攻击已占领的采集矿点或营地。",
+    "sr.3t":"禁止随意烧旗","sr.3d":"领土边界问题请先联系联盟管理层协商。",
+    "sr.4t":"世界频道保持尊重","sr.4d":"禁止辱骂、骚扰或制造矛盾。",
+    "sr.5t":"争议仲裁","sr.5d":"违规行为由各盟R5/议会审核并给予公平合理的处理。",
+    "nr.label":"👑 NAP5特权与规则",
+    "nr.1t":"严格互不侵犯","nr.1d":"NAP5联盟及其官方学院之间零攻击。",
+    "nr.2t":"公平分配据点","nr.2d":"统筹协调分配堡垒与要塞。",
+    "nr.3t":"禁止重复占领同类设施","nr.3d":"每个联盟每种类型设施限占一个。",
+    "nr.4t":"禁止跳盟双领奖励","nr.4d":"严禁通过切换联盟重复领取设施、堡垒或要塞奖励。",
+    "nr.5t":"禁止挖人","nr.5d":"不得招募其他NAP5联盟的活跃成员。",
+    "nr.6t":"SvS共同承诺","nr.6d":"NAP5成员共享SvS战术与太阳城轮换，积极参与备战与王城战。",
+    "jn.title":"移民来到 4501 州",
+    "jn.sub":"无论你是独行玩家还是整团入驻，欢迎加入本州Discord与管理沟通。",
+    "jn.1t":"加入 4501 州 Discord","jn.1d":"简单介绍你的战力、熔炉等级以及在线时区。",
+    "jn.2t":"对接联盟管理","jn.2d":"匹配最适合你活动时间（巨熊、兵工厂、峡谷）的联盟。",
+    "jn.3t":"锁定移民邀请名额","jn.3d":"在移民窗口关闭前与R4/R5确认邀请函。",
+    "jn.discord":"💬 加入 4501 州 Discord",
+    "jn.copy":"📋 复制 Discord 邀请链接",
+    "jn.copied":"✅ 邀请链接已复制！",
+    "jn.note":"❓ 对规则或领地有疑问？请先私信 R4/R5！ 👑"
+  }},
+  "zh-Hant":{name:"繁體中文",t:{
+    "hero.badge":"移民通道招募中",
+    "hero.sub":"管理有序、無內耗、專注SvS。歡迎活躍玩家與團隊加入4501共同成長。",
+    "meme.sub":"移民開啟前先加入本州Discord，提前鎖定心儀聯盟。",
+    "pill.1":"活躍NAP5機制","pill.2":"SvS王城輪換","pill.3":"零內耗 · 規則公平",
+    "nap.label":"👑 NAP5戰力榜","nap.acad":"二盟/學院: [SNO] PXRACADEMY","nap.member":"NAP5聯盟",
+    "sr.label":"🌍 全州通用規則",
+    "sr.1t":"禁止無故攻城","sr.1d":"攻城僅限約定PvP活動（戰友情誼 / 殺敵活動）。嚴禁清零或惡意針對。",
+    "sr.2t":"禁止撞礦","sr.2d":"除殺敵活動（KE）外，嚴禁攻擊已佔領的採集礦點或營地。",
+    "sr.3t":"禁止隨意燒旗","sr.3d":"領土邊界問題請先聯繫聯盟管理層協商。",
+    "sr.4t":"世界頻道保持尊重","sr.4d":"禁止辱罵、騷擾或製造矛盾。",
+    "sr.5t":"爭議仲裁","sr.5d":"違規行為由各盟R5/議會審核並給予公平合理的處理。",
+    "nr.label":"👑 NAP5特權與規則",
+    "nr.1t":"嚴格互不侵犯","nr.1d":"NAP5聯盟及其官方學院之間零攻擊。",
+    "nr.2t":"公平分配據點","nr.2d":"統籌協調分配堡壘與要塞。",
+    "nr.3t":"禁止重複佔領同類設施","nr.3d":"每個聯盟每種類型設施限佔一個。",
+    "nr.4t":"禁止跳盟雙領獎勵","nr.4d":"嚴禁透過切換聯盟重複領取設施、堡壘或要塞獎勵。",
+    "nr.5t":"禁止挖人","nr.5d":"不得招募其他NAP5聯盟的活躍成員。",
+    "nr.6t":"SvS共同承諾","nr.6d":"NAP5成員共享SvS戰術與太陽城輪換，積極參與備戰與王城戰。",
+    "jn.title":"移民來到 4501 州",
+    "jn.sub":"無論你是獨行玩家還是整團入駐，歡迎加入本州Discord與管理溝通。",
+    "jn.1t":"加入 4501 州 Discord","jn.1d":"簡單介紹你的戰力、熔爐等級以及在線時區。",
+    "jn.2t":"對接聯盟管理","jn.2d":"匹配最適合你活動時間（巨熊、兵工廠、峽谷）的聯盟。",
+    "jn.3t":"鎖定移民邀請名額","jn.3d":"在移民窗口關閉前與R4/R5確認邀請函。",
+    "jn.discord":"💬 加入 4501 州 Discord",
+    "jn.copy":"📋 複製 Discord 邀請連結",
+    "jn.copied":"✅ 邀請連結已複製！",
+    "jn.note":"❓ 對規則或領地有疑問？請先私訊 R4/R5！ 👑"
+  }},
+  ar:{name:"العربية",dir:"rtl",t:{
+    "hero.badge":"تجنيد نقل الولايات مفتوح",
+    "hero.sub":"ولاية منظمة، بلا دراما، ومركّزة على SvS. نبحث عن لاعبين نشطين ومجموعات للنمو معنا.",
+    "meme.sub":"انضم إلى ديسكورد الولاية قبل فتح النقل لتجد تحالفك المناسب.",
+    "pill.1":"تحالف NAP5 نشط","pill.2":"تناوب قلعة SvS","pill.3":"بلا دراما وقوانين عادلة",
+    "nap.label":"👑 تصنيف القوة لـ NAP5","nap.acad":"الأكاديمية: [SNO] PXRACADEMY","nap.member":"تحالف NAP5",
+    "sr.label":"🌍 قوانين الولاية العامة",
+    "sr.1t":"ممنوع مهاجمة المدن بدون سبب","sr.1d":"تُحصر هجمات المدن في فعاليات PvP المتفق عليها فقط. ممنوع التصفير أو الاستهداف المتكرر.",
+    "sr.2t":"ممنوع ضرب المناجم","sr.2d":"لا تهاجم مناجم الموارد المشغولة أو المعسكرات أبداً، باستثناء وقت حدث القتل KE.",
+    "sr.3t":"ممنوع حرق الرايات عشوائياً","sr.3d":"تواصل مع قادة التحالف أولاً للتفاوض حول حدود الأراضي.",
+    "sr.4t":"الاحترام في الدردشة العالمية","sr.4d":"ممنوع الإساءة أو التحرش أو إثارة المشاكل.",
+    "sr.5t":"حل النزاعات","sr.5d":"تُراجع المخالفات من قِبل قادة R5 والمجلس بعقوبات عادلة ومتناسبة.",
+    "nr.label":"👑 امتيازات وقوانين NAP5",
+    "nr.1t":"عدم اعتداء صارم","nr.1d":"صفر هجمات بين تحالفات NAP5 وأكاديمياتها الرسمية.",
+    "nr.2t":"توزيع عادل للأهداف","nr.2d":"توزيع منسق للحصون والمعاقل.",
+    "nr.3t":"ممنوع تكرار المنشآت","nr.3d":"نوع منشأة واحد لكل تحالف.",
+    "nr.4t":"ممنوع التنقل بين التحالفات","nr.4d":"لا تنتقل بين التحالفات لمضاعفة مكافآت المنشآت أو الحصون أو المعاقل.",
+    "nr.5t":"ممنوع سحب الأعضاء","nr.5d":"لا تقم بتجنيد أعضاء نشطين من تحالفات NAP5 أخرى.",
+    "nr.6t":"الالتزام بـ SvS","nr.6d":"يتشارك أعضاء NAP5 استراتيجية SvS وتناوب قلعة الشمس ويساهمون بنشاط في التحضير والمعركة.",
+    "jn.title":"انتقل إلى الولاية 4501",
+    "jn.sub":"سواء كنت لاعباً فردياً أو مجموعة كاملة، ادخل إلى ديسكورد الولاية للتحدث مع القيادة.",
+    "jn.1t":"انضم إلى ديسكورد الولاية 4501","jn.1d":"عرّف بنفسك وبمستوى قوتك/الفرن وتوقيتك.",
+    "jn.2t":"تواصل مع قادة التحالفات","jn.2d":"اعثر على التحالف الذي يناسب أوقات فعالياتك (الدب، المسبك، الوادي).",
+    "jn.3t":"احجز بطاقة النقل الخاصة بك","jn.3d":"أكّد دعوتك مع R4/R5 قبل إغلاق نافذة النقل.",
+    "jn.discord":"💬 انضم إلى ديسكورد الولاية 4501",
+    "jn.copy":"📋 نسخ رابط الديسكورد",
+    "jn.copied":"✅ تم نسخ رابط الديسكورد!",
+    "jn.note":"❓ غير متأكد من قاعدة أو حدود؟ راسل R4/R5 أولاً! 👑"
+  }},
+  tr:{name:"Türkçe",t:{
+    "hero.badge":"Eyalet Transferi Alımları",
+    "hero.sub":"Düzenli, dramasız ve SvS odaklı. Bizimle büyüyecek aktif oyuncular ve gruplar arıyoruz.",
+    "meme.sub":"Transfer açılmadan önce yerini ayırtmak için Eyalet Discord'umuza katıl.",
+    "pill.1":"Aktif NAP5","pill.2":"SvS Kale Rotasyonu","pill.3":"Sıfır Drama & Adil Kurallar",
+    "nap.label":"👑 NAP5 Güç Sıralaması","nap.acad":"Akademi: [SNO] PXRACADEMY","nap.member":"NAP5 İttifakı",
+    "sr.label":"🌍 Eyalet Geneli Kurallar",
+    "sr.1t":"Sebepsiz Şehir Saldırısı YASAK","sr.1d":"Şehir saldırılarını anlaşmalı PvP etkinliklerine saklayın (Silah Arkadaşları / KE). Sıfırlama ve sürekli hedef alma yasaktır.",
+    "sr.2t":"Kaynak Karosuna Saldırı YASAK","sr.2d":"KE etkinliği dışında dolu kaynak karolarına veya kamplara asla saldırmayın.",
+    "sr.3t":"Rastgele Sancak Yakma YASAK","sr.3d":"Bölge sınırlarını görüşmek için önce ittifak liderliğine mesaj atın.",
+    "sr.4t":"Dünya Sohbetinde Saygı","sr.4d":"Toksiklik, taciz veya drama yasaktır.",
+    "sr.5t":"Anlaşmazlık Çözümü","sr.5d":"İhlaller R5'ler/Konsey tarafından incelenir ve adil, orantılı yaptırımlar uygulanır.",
+    "nr.label":"👑 NAP5 Ayrıcalıkları ve Kuralları",
+    "nr.1t":"Kesin Saldırmazlık","nr.1d":"NAP5 ittifakları ve resmi akademileri arasında sıfır saldırı.",
+    "nr.2t":"Adil Hedef Paylaşımı","nr.2d":"Kale ve Hisarların koordineli dağıtımı.",
+    "nr.3t":"Tesis Tekrarı YASAK","nr.3d":"Her ittifak için her tesis türünden yalnızca bir adet.",
+    "nr.4t":"İttifak Atlama YASAK","nr.4d":"Tesis, Kale veya Hisar ödüllerini iki kez almak için ittifak değiştirmeyin.",
+    "nr.5t":"Oyuncu Çalma YASAK","nr.5d":"Diğer NAP5 ittifaklarından aktif üye transfer etmeyin.",
+    "nr.6t":"SvS Bağlılığı","nr.6d":"NAP5 üyeleri SvS stratejisini ve Güneş Kalesi rotasyonunu paylaşır, hazırlık ve savaşa aktif katkı sağlar.",
+    "jn.title":"4501 Eyaleti'ne Transfer Ol",
+    "jn.sub":"İster tek başınıza ister grup halinde gelin, liderlerle konuşmak için Eyalet Discord'umuza katılın.",
+    "jn.1t":"4501 Eyalet Discord'una Katıl","jn.1d":"Kendinizi, güç/ocak seviyenizi ve saat diliminizi tanıtın.",
+    "jn.2t":"İttifak Liderleriyle İletişime Geç","jn.2d":"Etkinlik saatlerinize (Ayı Tuzağı, Dökümhane, Kanyon) uyan ittifakı bulun.",
+    "jn.3t":"Transfer Bileti Yerini Ayırt","jn.3d":"Transfer penceresi kapanmadan önce R4/R5 ile davetini onayla.",
+    "jn.discord":"💬 4501 Eyalet Discord'una Katıl",
+    "jn.copy":"📋 Discord Davetini Kopyala",
+    "jn.copied":"✅ Discord Bağlantısı Kopyalandı!",
+    "jn.note":"❓ Bir kural veya sınırdan emin değil misin? Önce bir R4/R5'e mesaj at! 👑"
+  }},
+  ru:{name:"Русский",t:{
+    "hero.badge":"Набор на трансфер штата",
+    "hero.sub":"Организованный штат без драмы, нацеленный на SvS. Ищем активных игроков и группы для совместного роста.",
+    "meme.sub":"Заходи в Discord штата до открытия трансфера, чтобы выбрать альянс.",
+    "pill.1":"Активный NAP5","pill.2":"Ротация Замка SvS","pill.3":"Без драмы и честные правила",
+    "nap.label":"👑 Рейтинг силы NAP5","nap.acad":"Академия: [SNO] PXRACADEMY","nap.member":"Альянс NAP5",
+    "sr.label":"🌍 Общие правила штата",
+    "sr.1t":"НЕТ атакам на города без причины","sr.1d":"Атаки на города только во время согласованных PvP-событий (Братья по оружию / KE). Без обнуления и преследования.",
+    "sr.2t":"НЕТ атакам на плитки","sr.2d":"Никогда не атакуйте занятые плитки ресурсов и лагеря, кроме времени KE.",
+    "sr.3t":"НЕТ случайному сжиганию знамён","sr.3d":"Сначала напишите лидерам альянса, чтобы договориться о границах территории.",
+    "sr.4t":"Уважение в мировом чате","sr.4d":"Никакой токсичности, оскорблений и драмы.",
+    "sr.5t":"Разрешение споров","sr.5d":"Нарушения рассматриваются R5/Советом со справедливыми и соразмерными последствиями.",
+    "nr.label":"👑 Привилегии и правила NAP5",
+    "nr.1t":"Строгое ненападение","nr.1d":"Ноль атак между альянсами NAP5 и их официальными академиями.",
+    "nr.2t":"Честное распределение объектов","nr.2d":"Согласованное распределение Крепостей и Цитаделей.",
+    "nr.3t":"НЕТ дубликатам сооружений","nr.3d":"Один тип сооружения на один альянс.",
+    "nr.4t":"НЕТ прыжкам по альянсам","nr.4d":"Не переходите между альянсами ради двойных наград за Сооружения, Крепости или Цитадели.",
+    "nr.5t":"НЕТ переманиванию","nr.5d":"Не вербуйте активных участников из других альянсов NAP5.",
+    "nr.6t":"Участие в SvS","nr.6d":"Участники NAP5 делятся стратегией SvS, ротацией Замка Солнца и активно помогают в подготовке и битве.",
+    "jn.title":"Переходи в Штат 4501",
+    "jn.sub":"Идёшь один или целой группой — заходи в Discord штата, чтобы пообщаться с лидерами.",
+    "jn.1t":"Зайди в Discord Штата 4501","jn.1d":"Представься, укажи силу/уровень печи и свой часовой пояс.",
+    "jn.2t":"Свяжись с лидерами альянсов","jn.2d":"Найди альянс с удобным временем событий (Медведь, Литейная, Каньон).",
+    "jn.3t":"Забронируй место на трансфер","jn.3d":"Подтверди приглашение у R4/R5 до закрытия окна трансфера.",
+    "jn.discord":"💬 Войти в Discord Штата 4501",
+    "jn.copy":"📋 Скопировать ссылку Discord",
+    "jn.copied":"✅ Ссылка Discord скопирована!",
+    "jn.note":"❓ Не уверен в правиле или границе? Сначала напиши R4/R5! 👑"
+  }},
+  pl:{name:"Polski",t:{
+    "hero.badge":"Rekrutacja · Transfer Stanu",
+    "hero.sub":"Zorganizowany stan bez dram, skupiony na SvS. Szukamy aktywnych graczy i grup do wspólnego rozwoju.",
+    "meme.sub":"Dołącz do Discorda Stanu przed otwarciem transferu, aby znaleźć swój sojusz.",
+    "pill.1":"Aktywny NAP5","pill.2":"Rotacja Zamku SvS","pill.3":"Zero dram i uczciwe zasady",
+    "nap.label":"👑 Ranking Mocy NAP5","nap.acad":"Akademia: [SNO] PXRACADEMY","nap.member":"Sojusz NAP5",
+    "sr.label":"🌍 Zasady Ogólno-Stanowe",
+    "sr.1t":"ZAKAZ Ataków na Miasta bez Prowokacji","sr.1d":"Ataki na miasta tylko podczas uzgodnionych wydarzeń PvP (Bracia Broni / KE). Zakaz zerowania i nękania.",
+    "sr.2t":"ZAKAZ Bicia Płytek","sr.2d":"Nigdy nie atakuj zajętych pól surowców ani obozów, z wyjątkiem czasu KE.",
+    "sr.3t":"ZAKAZ Losowego Palenia Sztandarów","sr.3d":"Najpierw napisz do liderów sojuszu, aby ustalić granice terytorium.",
+    "sr.4t":"Szacunek na Czacie Świata","sr.4d":"Zero toksyczności, nękania i dram.",
+    "sr.5t":"Rozwiązywanie Sporów","sr.5d":"Naruszenia są oceniane przez R5/Radę z uczciwymi, proporcjonalnymi konsekwencjami.",
+    "nr.label":"👑 Przywileje i Zasady NAP5",
+    "nr.1t":"Ścisła Nieagresja","nr.1d":"Zero ataków między sojuszami NAP5 i ich oficjalnymi akademiami.",
+    "nr.2t":"Uczciwy Podział Celów","nr.2d":"Skoordynowany przydział Fortec i Twierdz.",
+    "nr.3t":"ZAKAZ Duplikatów Placówek","nr.3d":"Jeden typ placówki na sojusz.",
+    "nr.4t":"ZAKAZ Skakania między Sojuszami","nr.4d":"Nie zmieniaj sojuszy, aby podwójnie odbierać nagrody za Placówki, Fortece lub Twierdze.",
+    "nr.5t":"ZAKAZ Podkupowania Graczy","nr.5d":"Nie rekrutuj aktywnych członków z innych sojuszy NAP5.",
+    "nr.6t":"Zaangażowanie w SvS","nr.6d":"Członkowie NAP5 dzielą się strategią SvS, rotacją Zamku i aktywnie wspierają przygotowania oraz bitwę.",
+    "jn.title":"Przenieś się do Stanu 4501",
+    "jn.sub":"Niezależnie czy grasz solo, czy w grupie — wejdź na Discorda Stanu i porozmawiaj z liderami.",
+    "jn.1t":"Dołącz do Discorda Stanu 4501","jn.1d":"Przedstaw się, podaj swoją moc/poziom pieca i strefę czasową.",
+    "jn.2t":"Skontaktuj się z Liderami","jn.2d":"Znajdź sojusz dopasowany do Twoich godzin wydarzeń (Niedźwiedź, Odlewnia, Kanion).",
+    "jn.3t":"Zarezerwuj Bilet Transferu","jn.3d":"Potwierdź zaproszenie z R4/R5 przed zamknięciem okna transferu.",
+    "jn.discord":"💬 Dołącz do Discorda Stanu 4501",
+    "jn.copy":"📋 Skopiuj link Discord",
+    "jn.copied":"✅ Link Discord skopiowany!",
+    "jn.note":"❓ Nie masz pewności co do zasady lub granicy? Najpierw napisz do R4/R5! 👑"
+  }}
+};
+
+let LANG='en';
+const $=s=>document.querySelector(s);
+
+function applyLang(){
+  const pack=I18N[LANG]||I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(pack.t[k]) el.textContent=pack.t[k];
+  });
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=pack.dir||'ltr';
+  $('#langLabel').textContent=LANG.toUpperCase().replace('ZH-HANS','简').replace('ZH-HANT','繁');
+  $('#langMenu').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.code===LANG));
+}
+
+const lm=$('#langMenu'),lo=$('#langOverlay');
+Object.keys(I18N).forEach(code=>{
+  const b=document.createElement('button');
+  b.textContent=I18N[code].name;
+  b.dataset.code=code;
+  b.onclick=()=>{
+    LANG=code;
+    applyLang();
+    lm.classList.remove('open');
+    lo.classList.remove('open');
+  };
+  lm.appendChild(b);
+});
+
+$('#langBtn').onclick=()=>{lm.classList.toggle('open');lo.classList.toggle('open');};
+lo.onclick=()=>{lm.classList.remove('open');lo.classList.remove('open');};
+
+$('#copyDiscordBtn').onclick=()=>{
+  const url='https://discord.gg/qvv9m6Bt7';
+  const pack=I18N[LANG]||I18N.en;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>{
+      $('#copyDiscordBtn').textContent=pack.t['jn.copied'];
+      setTimeout(()=>{$('#copyDiscordBtn').textContent=pack.t['jn.copy'];},2200);
+    });
+  }else{
+    prompt('Discord Link:', url);
+  }
+};
+
+applyLang();
+</script>
+</body>
+</html>
